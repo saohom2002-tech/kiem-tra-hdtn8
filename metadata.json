@@ -1,0 +1,6 @@
+{
+  "name": "Kiểm tra Chủ đề 4: Rèn luyện bản thân — HĐTN, HN 8",
+  "description": "Bài kiểm tra trắc nghiệm tương tác 30 câu môn Hoạt động trải nghiệm, hướng nghiệp lớp 8 — Chủ đề 4: Rèn luyện bản thân, có chế độ thi thử, luyện tập, phân tích kết quả và bảng tự đánh giá.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

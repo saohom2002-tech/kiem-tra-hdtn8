@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Kiểm tra Chủ đề 4: Rèn luyện bản thân — HĐTN, HN 8</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #276749;
+      --positive-container: #d8efe0;
+      --on-positive-container: #1f4d30;
+      --warning: #8f5822;
+      --error-container: #fae2e1;
+      --on-error-container: #7d1e1d;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts */
+      --font-headline: 'Literata', 'Nunito Sans', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Nunito Sans', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-sm: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-active: 2px solid var(--primary);
+      --border-error: 2px solid var(--error);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Header */
+    .hero-header {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Asymmetric top workspace: Controls (left) + Leaf Highlight Summary (right) */
+    .top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .card-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Form Controls */
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .text-input:hover, .select-input:hover {
+      border-color: var(--outline);
+    }
+
+    .timer-pill {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Mode segmented buttons */
+    .segmented-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container);
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .seg-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Filter row */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-chip.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Leaf summary card internals */
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .summary-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .summary-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0;
+    }
+    .summary-sub {
+      font-size: var(--body-size);
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-primary-container);
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .rank-badge.is-warn {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .rank-badge.is-err {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-quiet {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--border-soft);
+    }
+    .btn-quiet:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn-danger-armed:hover {
+      background: var(--on-error-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .inline-notice {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      margin: 0;
+      min-height: 1.2em;
+    }
+
+    /* Canopy Almanac / 30-Question Strip */
+    .question-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .strip-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .strip-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .strip-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-sm);
+      display: inline-block;
+    }
+    .swatch-empty { background: var(--surface-container-high); }
+    .swatch-answered { background: var(--tertiary-container); }
+    .swatch-correct { background: var(--primary); }
+    .swatch-wrong { background: var(--error); }
+
+    .strip-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .q-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 44px;
+      padding: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .q-cell:hover {
+      transform: translateY(-1px);
+      background: var(--surface-container);
+    }
+    .q-cell.is-answered {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .q-cell.is-correct {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+    .q-cell.is-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      font-weight: 700;
+    }
+
+    /* Results Diagnostic Panel */
+    .results-panel {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeRise var(--dur-long) var(--ease-out);
+    }
+    .results-panel[hidden] { display: none; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .domain-bars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .domain-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .domain-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: var(--body-size);
+    }
+    .domain-name { font-weight: 700; color: var(--on-surface); }
+    .domain-stat {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-sm);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-sm);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.d1 { background: var(--data-1); }
+    .bar-fill.d2 { background: var(--data-2); }
+    .bar-fill.d3 { background: var(--data-3); }
+    .bar-fill.d4 { background: var(--data-4); }
+
+    .advice-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--tertiary);
+      margin-top: var(--space-md);
+    }
+    .advice-box p { margin: 0; color: var(--on-surface); }
+
+    /* Self-assessment criteria checklist inside results */
+    .criteria-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .criteria-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .criteria-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .criteria-text {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+    .self-verdict {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Questions Section */
+    .questions-list {
+      display: grid;
+      gap: var(--space-lg);
+      max-width: 860px;
+    }
+    .section-divider {
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-divider:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      scroll-margin-top: var(--space-lg);
+    }
+    .question-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-number {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .q-topic-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .q-status-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .q-status-badge.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .q-status-badge.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .q-status-badge.is-selected {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .q-stem {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: var(--body-size);
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-text {
+      flex: 1;
+      padding-top: 2px;
+    }
+
+    /* Option states via background-color & box-shadow (no border-width shift) */
+    .option-btn.is-chosen {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .option-btn.is-chosen .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-correct-answer {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+    .option-btn.is-correct-answer .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong-choice {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .option-btn.is-wrong-choice .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .explanation-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border-left: 4px solid var(--primary);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      animation: fadeRise var(--dur-short) var(--ease-out);
+    }
+    .explanation-box.is-wrong-note {
+      border-left-color: var(--tertiary);
+    }
+    .explanation-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .explanation-box.is-wrong-note .explanation-title {
+      color: var(--tertiary);
+    }
+
+    /* Empty filter state */
+    .empty-state {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: left;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: start;
+    }
+    .empty-state p { margin: 0; color: var(--on-surface-variant); }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      max-width: 860px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .bottom-status {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .page-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Container queries for internal cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 460px) {
+      .field-row { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Responsive mobile layout */
+    @media (max-width: 780px) {
+      .top-grid { grid-template-columns: minmax(0, 1fr); }
+      .results-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .card, .question-card, .bottom-bar { padding: var(--space-md); }
+      .q-cell { min-width: 44px; min-height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="hero-header">
+      <p class="kicker">Hoạt động trải nghiệm, hướng nghiệp 8 · Chủ đề 4</p>
+      <h1 class="hero-title">Rèn luyện bản thân — Kiểm tra trắc nghiệm 30 câu</h1>
+      <p class="hero-lede">Ôn tập và tự kiểm tra trực tiếp 4 nội dung trọng tâm: Người tiêu dùng thông thái, Nhà kinh doanh nhỏ, Rèn luyện sự tự chủ và Tiêu chí đánh giá chủ đề.</p>
+    </header>
+
+    <section class="top-grid" aria-label="Bảng điều khiển và tiến độ">
+      <div class="card card-wrapper">
+        <div class="controls-stack">
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="student-name">Họ và tên học sinh (không bắt buộc)</label>
+              <input class="text-input" id="student-name" type="text" maxlength="60" oninput="handleNameInput(this.value)">
+            </div>
+            <div class="timer-pill" aria-live="off" title="Thời gian làm bài">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span id="timer-display">00:00</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Chế độ làm bài</span>
+            <div class="segmented-group" role="group" aria-label="Chọn chế độ làm bài">
+              <button type="button" id="mode-exam" class="seg-btn is-active" onclick="setMode('exam')">
+                Thi thử (Nộp bài chấm điểm)
+              </button>
+              <button type="button" id="mode-practice" class="seg-btn" onclick="setMode('practice')">
+                Luyện tập (Xem giải thích ngay)
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Lọc theo nội dung</span>
+            <div class="filter-row" id="filter-bar" role="group" aria-label="Lọc câu hỏi theo nội dung">
+              <button type="button" class="filter-chip is-active" data-filter="all" onclick="setFilter('all')">Tất cả (30)</button>
+              <button type="button" class="filter-chip" data-filter="consumer" onclick="setFilter('consumer')">1. Tiêu dùng thông thái (8)</button>
+              <button type="button" class="filter-chip" data-filter="business" onclick="setFilter('business')">2. Nhà kinh doanh nhỏ (8)</button>
+              <button type="button" class="filter-chip" data-filter="selfcontrol" onclick="setFilter('selfcontrol')">3. Rèn luyện tự chủ (8)</button>
+              <button type="button" class="filter-chip" data-filter="criteria" onclick="setFilter('criteria')">4. Tiêu chí đánh giá (6)</button>
+              <button type="button" id="filter-wrong-btn" class="filter-chip" data-filter="wrong" onclick="setFilter('wrong')" hidden>Chỉ xem câu sai</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card is-leaf-highlight" aria-label="Tóm tắt kết quả và thao tác chính">
+        <div>
+          <div class="summary-top">
+            <div>
+              <p class="summary-kicker" id="summary-kicker">Tiến độ bài làm</p>
+              <p class="summary-figure" id="summary-figure">0 / 30</p>
+            </div>
+            <span class="rank-badge" id="summary-badge" hidden>Đang làm bài</span>
+          </div>
+          <p class="summary-sub" id="summary-sub">Chọn đáp án cho từng câu hỏi, sau đó nhấn Nộp bài để xem điểm thang 10 và lời giải chi tiết.</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div>
+          <div class="btn-row">
+            <button type="button" id="submit-btn" class="btn btn-primary" onclick="submitQuiz()">Nộp bài &amp; Xem kết quả</button>
+            <button type="button" id="next-unanswered-btn" class="btn btn-quiet" onclick="jumpToNextUnanswered()">Đến câu chưa làm</button>
+            <button type="button" id="export-btn" class="btn btn-quiet" onclick="exportResult()" hidden>Tải phiếu kết quả</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary" onclick="resetQuiz(this)">Làm lại từ đầu</button>
+          </div>
+          <p class="inline-notice" id="action-notice" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="question-strip" aria-label="Bản đồ 30 câu hỏi">
+      <div class="strip-header">
+        <span class="strip-title">Bản đồ câu hỏi (01–30) · Nhấn số câu để di chuyển nhanh</span>
+        <div class="strip-legend">
+          <span class="legend-item"><span class="legend-swatch swatch-empty"></span>Chưa làm</span>
+          <span class="legend-item"><span class="legend-swatch swatch-answered"></span>Đã chọn</span>
+          <span class="legend-item"><span class="legend-swatch swatch-correct"></span>Đúng</span>
+          <span class="legend-item"><span class="legend-swatch swatch-wrong"></span>Chưa đúng</span>
+        </div>
+      </div>
+      <div class="strip-cells" id="question-map"></div>
+    </section>
+
+    <section class="results-panel" id="results-panel" hidden aria-label="Phân tích kết quả và tự đánh giá">
+      <div class="results-grid">
+        <div class="card">
+          <h2 class="card-heading">Phân tích kết quả theo 4 nội dung</h2>
+          <p class="hero-lede" id="results-student-line"></p>
+          <div class="domain-bars" id="domain-bars"></div>
+          <div class="advice-box" id="results-advice"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-heading">Bảng tự đối chiếu Tiêu chí đánh giá Chủ đề 4</h2>
+          <p style="margin: 0; color: var(--on-surface-variant);">Đánh dấu các tiêu chí thực hành mà em đã thực hiện tốt trong đời sống và học tập:</p>
+          <div class="criteria-list" id="criteria-checklist">
+            <label class="criteria-item">
+              <input type="checkbox" data-criterion="0" onchange="toggleCriterion(0, this.checked)">
+              <span class="criteria-text"><strong>Người tiêu dùng thông thái:</strong> Biết kiểm tra thông tin sản phẩm, phân biệt nhu cầu thiết yếu với mong muốn và chi tiêu hợp lí.</span>
+            </label>
+            <label class="criteria-item">
+              <input type="checkbox" data-criterion="1" onchange="toggleCriterion(1, this.checked)">
+              <span class="criteria-text"><strong>Nhà kinh doanh nhỏ:</strong> Lập được kế hoạch kinh doanh nhỏ khả thi, tính toán thu – chi, giá bán và giới thiệu sản phẩm trung thực.</span>
+            </label>
+            <label class="criteria-item">
+              <input type="checkbox" data-criterion="2" onchange="toggleCriterion(2, this.checked)">
+              <span class="criteria-text"><strong>Rèn luyện sự tự chủ:</strong> Kiểm soát được cảm xúc tức giận, sử dụng mạng xã hội hợp lí và biết từ chối lời rủ rê tiêu cực.</span>
+            </label>
+            <label class="criteria-item">
+              <input type="checkbox" data-criterion="3" onchange="toggleCriterion(3, this.checked)">
+              <span class="criteria-text"><strong>Hợp tác &amp; tự đánh giá:</strong> Tham gia tích cực hoạt động nhóm và tự đánh giá trung thực kết quả rèn luyện của bản thân.</span>
+            </label>
+          </div>
+          <div class="self-verdict" id="self-verdict">Tự đánh giá thực hành: Chưa đánh dấu tiêu chí (0/4).</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="questions-list" id="questions-container" aria-label="Danh sách câu hỏi trắc nghiệm"></section>
+
+    <div class="bottom-bar" id="bottom-bar">
+      <span class="bottom-status" id="bottom-status">Đã hoàn thành 0 / 30 câu hỏi</span>
+      <div class="btn-row">
+        <button type="button" id="bottom-submit-btn" class="btn btn-primary" onclick="submitQuiz()">Nộp bài &amp; Xem kết quả</button>
+        <button type="button" class="btn btn-quiet" onclick="scrollToTop()">Về đầu trang</button>
+      </div>
+    </div>
+
+    <footer class="page-footer">
+      <span>Nguồn nội dung: Sách giáo khoa &amp; Sách giáo viên Hoạt động trải nghiệm, hướng nghiệp 8 — Chủ đề 4: Rèn luyện bản thân.</span>
+      <span>Bài làm tự động lưu trạng thái trong phiên học.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SECTIONS = [
+      { id: `consumer`, label: `Phần 1 · Người tiêu dùng thông thái`, short: `Người tiêu dùng thông thái`, barClass: `d1` },
+      { id: `business`, label: `Phần 2 · Nhà kinh doanh nhỏ`, short: `Nhà kinh doanh nhỏ`, barClass: `d2` },
+      { id: `selfcontrol`, label: `Phần 3 · Rèn luyện sự tự chủ`, short: `Rèn luyện sự tự chủ`, barClass: `d3` },
+      { id: `criteria`, label: `Phần 4 · Tiêu chí đánh giá Chủ đề 4`, short: `Tiêu chí đánh giá chủ đề`, barClass: `d4` }
+    ];
+
+    const QUESTIONS = [
+      /* PHẦN 1: NGƯỜI TIÊU DÙNG THÔNG THÁI (1–8) */
+      {
+        id: 1,
+        section: `consumer`,
+        stem: `Thế nào là người tiêu dùng thông thái?`,
+        options: [
+          `Người luôn chọn mua những mặt hàng có giá đắt nhất để khẳng định bản thân.`,
+          `Người biết lựa chọn hàng hóa, dịch vụ phù hợp nhu cầu, đảm bảo chất lượng, an toàn và có kế hoạch chi tiêu hợp lí.`,
+          `Người chỉ mua sắm khi thấy có chương trình giảm giá lớn hoặc tặng kèm quà.`,
+          `Người mua đồ theo xu hướng của bạn bè trên mạng xã hội.`
+        ],
+        correct: 1,
+        explanation: `Người tiêu dùng thông thái là người tiêu dùng có hiểu biết, biết cân nhắc giữa nhu cầu thực tế và khả năng tài chính, kiểm tra chất lượng – nguồn gốc sản phẩm và chi tiêu hợp lí.`
+      },
+      {
+        id: 2,
+        section: `consumer`,
+        stem: `Khi xem quảng cáo trên mạng xã hội giới thiệu một loại kem dưỡng "trắng bật tông cấp tốc sau 1 ngày" với giá rất rẻ, hành động nào thể hiện sự thông thái của người tiêu dùng?`,
+        options: [
+          `Kiểm tra kĩ nguồn gốc xuất xứ, thành phần, giấy phép lưu hành và cảnh giác trước lời quảng cáo thổi phồng.`,
+          `Đặt mua ngay lập tức vì sợ hết suất ưu đãi trong ngày.`,
+          `Tin tưởng hoàn toàn vì video có nhiều lượt thích và bình luận khen ngợi.`,
+          `Rủ thêm bạn cùng lớp đặt mua chung để được miễn phí giao hàng.`
+        ],
+        correct: 0,
+        explanation: `Quảng cáo thường phóng đại công dụng sản phẩm. Người tiêu dùng thông thái cần kiểm tra rõ nguồn gốc, thành phần, chứng nhận an toàn thay vì tin vào lời hứa "cấp tốc" giá rẻ.`
+      },
+      {
+        id: 3,
+        section: `consumer`,
+        stem: `Trong các khoản chi sau của một học sinh lớp 8, khoản nào thuộc nhóm nhu cầu thiết yếu?`,
+        options: [
+          `Mua thêm một chiếc tai nghe không dây vì thích màu sắc mới.`,
+          `Nạp tiền vào trò chơi trực tuyến để mở khóa trang phục nhân vật.`,
+          `Mua sách giáo khoa, vở viết và dụng cụ học tập phục vụ năm học mới.`,
+          `Uống trà sữa mỗi ngày sau giờ tan học cùng nhóm bạn.`
+        ],
+        correct: 2,
+        explanation: `Sách vở và dụng cụ học tập là nhu cầu thiết yếu phục vụ trực tiếp cho việc học tập của học sinh; các lựa chọn còn lại thuộc nhóm mong muốn giải trí hoặc sở thích nhất thời.`
+      },
+      {
+        id: 4,
+        section: `consumer`,
+        stem: `Khi mua thực phẩm đóng gói tại siêu thị hoặc cửa hàng, thông tin nào dưới đây cần được ưu tiên kiểm tra trước tiên?`,
+        options: [
+          `Bao bì có màu sắc rực rỡ, thiết kế bắt mắt hay không.`,
+          `Cỡ chữ tên thương hiệu in trên mặt trước vỏ hộp.`,
+          `Sản phẩm đó có đang được nhiều người quay video giới thiệu hay không.`,
+          `Hạn sử dụng, ngày sản xuất, thành phần và tem nhãn nguồn gốc rõ ràng.`
+        ],
+        correct: 3,
+        explanation: `Ngày sản xuất, hạn sử dụng, thành phần và nguồn gốc xuất xứ là yếu tố quyết định độ an toàn vệ sinh thực phẩm và sức khỏe của người sử dụng.`
+      },
+      {
+        id: 5,
+        section: `consumer`,
+        stem: `Thông điệp bán hàng "Giảm giá sốc 70% chỉ trong 10 phút cuối" thường đánh vào tâm lí nào khiến người mua dễ chi tiêu thiếu cân nhắc?`,
+        options: [
+          `Tâm lí so sánh cẩn thận chất lượng giữa nhiều thương hiệu khác nhau.`,
+          `Tâm lí sợ bỏ lỡ cơ hội, thúc ép ra quyết định vội vàng mà quên xem xét nhu cầu thực tế.`,
+          `Tâm lí tiết kiệm dài hạn cho các mục tiêu quan trọng hơn.`,
+          `Tâm lí ưu tiên lựa chọn sản phẩm thân thiện với môi trường.`
+        ],
+        correct: 1,
+        explanation: `Các chương trình đếm ngược thời gian tạo cảm giác khẩn cấp (sợ bỏ lỡ), khiến người mua dễ quyết định theo cảm xúc thay vì nhu cầu thực tế.`
+      },
+      {
+        id: 6,
+        section: `consumer`,
+        stem: `Bạn An được gia đình cho 200.000 đồng tiền tiêu vặt mỗi tháng. Cách phân bổ nào sau đây thể hiện kĩ năng quản lí chi tiêu hợp lí nhất?`,
+        options: [
+          `Dùng hết 200.000 đồng mua đồ ăn vặt và quà lưu niệm trong tuần đầu tiên.`,
+          `Vay thêm tiền của bạn để mua món đồ 350.000 đồng rồi trả nợ dần.`,
+          `Lập kế hoạch chi cho việc cần thiết, trích một phần để tiết kiệm và hạn chế mua sắm bốc đồng.`,
+          `Cất toàn bộ số tiền nhưng vẫn xin thêm bố mẹ mỗi khi cần mua bút, vở.`
+        ],
+        correct: 2,
+        explanation: `Lập kế hoạch chi tiêu giúp ưu tiên khoản cần thiết, duy trì thói quen tiết kiệm và tránh tình trạng hết tiền sớm hoặc vay nợ không cần thiết.`
+      },
+      {
+        id: 7,
+        section: `consumer`,
+        stem: `Nếu phát hiện hộp sữa vừa mua tại cửa hàng còn hạn sử dụng trên vỏ hộp nhưng bên trong bị hỏng, có mùi lạ, người tiêu dùng thông thái nên xử lí thế nào?`,
+        options: [
+          `Giữ hóa đơn, bằng chứng sản phẩm lỗi và phản ánh với cửa hàng hoặc cơ quan bảo vệ người tiêu dùng để được đổi trả, giải quyết.`,
+          `Vứt bỏ ngay và không nói gì vì ngại mất thời gian trao đổi.`,
+          `Quay video công kích, xúc phạm danh dự nhân viên thu ngân lên mạng xã hội.`,
+          `Bán lại cho người khác với giá rẻ hơn để thu lại một phần tiền.`
+        ],
+        correct: 0,
+        explanation: `Người tiêu dùng thông thái biết bảo vệ quyền lợi hợp pháp của mình một cách văn minh, có chứng cứ (hóa đơn, sản phẩm lỗi) và phản ánh đúng nơi có trách nhiệm.`
+      },
+      {
+        id: 8,
+        section: `consumer`,
+        stem: `Hành vi nào dưới đây thể hiện thói quen tiêu dùng thông thái gắn với bảo vệ môi trường?`,
+        options: [
+          `Luôn lấy thêm nhiều túi nilon dùng một lần cho từng món hàng nhỏ.`,
+          `Mang theo túi vải, bình nước cá nhân, ưu tiên sản phẩm bền và tái sử dụng được.`,
+          `Thay mới đồ dùng học tập mỗi tháng dù đồ cũ vẫn sử dụng bình thường.`,
+          `Chỉ chọn sản phẩm rẻ nhất mà không quan tâm đến độ bền hay rác thải phát sinh.`
+        ],
+        correct: 1,
+        explanation: `Tiêu dùng bền vững là một nét đẹp của người tiêu dùng thông thái: giảm rác thải nhựa dùng một lần, trân trọng đồ dùng và tránh mua sắm lãng phí.`
+      },
+
+      /* PHẦN 2: NHÀ KINH DOANH NHỎ (9–16) */
+      {
+        id: 9,
+        section: `business`,
+        stem: `Một nhóm học sinh lớp 8 muốn mở gian hàng nhỏ gây quỹ trong ngày hội trường. Bước đầu tiên nhóm cần làm khi xây dựng kế hoạch kinh doanh là gì?`,
+        options: [
+          `Đi mua ngay thật nhiều nguyên liệu để dự trữ sẵn.`,
+          `Thiết kế bảng hiệu thật lớn trước khi xác định mặt hàng sẽ bán.`,
+          `Khảo sát nhu cầu của khách hàng mục tiêu (học sinh, thầy cô) để chọn sản phẩm phù hợp.`,
+          `Chia trước số tiền lãi dự kiến cho từng thành viên trong nhóm.`
+        ],
+        correct: 2,
+        explanation: `Khảo sát nhu cầu thị trường giúp nhóm biết khách hàng cần gì, thích gì và sẵn sàng chi trả ở mức nào, tránh sản xuất ra sản phẩm không có người mua.`
+      },
+      {
+        id: 10,
+        section: `business`,
+        stem: `Nhóm của Minh làm móc khóa thủ công để bán tại hội chợ. Tiền nguyên liệu hết 150.000 đồng, tiền túi đựng và trang trí hết 30.000 đồng. Nhóm làm được 30 chiếc và bán hết với giá 10.000 đồng/chiếc. Lợi nhuận nhóm thu được là bao nhiêu?`,
+        options: [
+          `300.000 đồng.`,
+          `150.000 đồng.`,
+          `180.000 đồng.`,
+          `120.000 đồng.`
+        ],
+        correct: 3,
+        explanation: `Doanh thu = 30 × 10.000 = 300.000 đồng. Tổng chi phí = 150.000 + 30.000 = 180.000 đồng. Lợi nhuận = Doanh thu − Tổng chi phí = 300.000 − 180.000 = 120.000 đồng.`
+      },
+      {
+        id: 11,
+        section: `business`,
+        stem: `Một bản kế hoạch kinh doanh nhỏ của học sinh cần có những nội dung cơ bản nào?`,
+        options: [
+          `Mục tiêu, sản phẩm/dịch vụ, khách hàng mục tiêu, dự trù vốn – chi phí – giá bán, cách quảng bá và phân công nhiệm vụ.`,
+          `Chỉ cần tên sản phẩm và lời kêu gọi mọi người mua ủng hộ.`,
+          `Danh sách các gian hàng khác cùng cách hạ uy tín đối thủ.`,
+          `Số tiền lãi mong muốn mà không cần dự toán chi phí đầu vào.`
+        ],
+        correct: 0,
+        explanation: `Kế hoạch kinh doanh rõ ràng phải đầy đủ từ mục tiêu, sản phẩm, khách hàng, tài chính (vốn, chi phí, giá bán, dự kiến lãi) đến phương án quảng bá và phân công nhân sự.`
+      },
+      {
+        id: 12,
+        section: `business`,
+        stem: `Khi xác định giá bán cho một món đồ thủ công do học sinh tự làm, nguyên tắc nào sau đây là hợp lí nhất?`,
+        options: [
+          `Đặt giá cao gấp nhiều lần giá trị thực để thu lãi thật nhanh.`,
+          `Tính đúng tổng chi phí làm ra sản phẩm cộng thêm mức lãi vừa phải, phù hợp túi tiền học sinh.`,
+          `Bán thấp hơn tiền mua nguyên liệu ngay từ đầu để bán cho hết nhanh.`,
+          `Thay đổi giá bán tùy hứng theo cảm xúc với từng khách hàng khác nhau.`
+        ],
+        correct: 1,
+        explanation: `Giá bán hợp lí cần bù đắp được chi phí nguyên liệu/công sức, có mức lợi nhuận phù hợp và tương xứng với khả năng chi trả của nhóm khách hàng mục tiêu.`
+      },
+      {
+        id: 13,
+        section: `business`,
+        stem: `Khi quảng bá sản phẩm nước trái cây tự làm của lớp, cách làm nào thể hiện đạo đức kinh doanh trung thực, có trách nhiệm?`,
+        options: [
+          `Dùng hình ảnh chỉnh sửa quá mức khác xa thực tế để thu hút người mua.`,
+          `Khẳng định nước ép có tác dụng chữa bệnh dù không có cơ sở khoa học.`,
+          `Giới thiệu đúng thành phần tươi sạch, quy trình chế biến đảm bảo vệ sinh và niêm yết giá rõ ràng.`,
+          `Hứa tặng quà kèm cho khách hàng nhưng khi thanh toán lại tìm lí do từ chối.`
+        ],
+        correct: 2,
+        explanation: `Nhà kinh doanh nhỏ uy tín luôn trung thực về chất lượng, đảm bảo an toàn vệ sinh thực phẩm và minh bạch giá cả, giữ chữ tín với khách hàng.`
+      },
+      {
+        id: 14,
+        section: `business`,
+        stem: `Nếu khách hàng quay lại phản ánh chiếc kẹp tóc thủ công vừa mua bị bung keo sau vài giờ sử dụng, người bán hàng nên ứng xử thế nào?`,
+        options: [
+          `Từ chối giải quyết vì cho rằng lỗi hoàn toàn do khách hàng làm rơi.`,
+          `Lắng nghe lịch sự, xin lỗi khách hàng, đề xuất đổi chiếc mới hoặc sửa lại chắc chắn ngay.`,
+          `Im lặng né tránh, không nhìn mặt khách hàng đó nữa.`,
+          `Tranh cãi gay gắt để giữ thể diện cho gian hàng của lớp.`
+        ],
+        correct: 1,
+        explanation: `Thái độ cầu thị, lắng nghe và khắc phục sự cố kịp thời giúp giữ uy tín, biến trải nghiệm chưa tốt thành sự hài lòng của khách hàng.`
+      },
+      {
+        id: 15,
+        section: `business`,
+        stem: `Khi dự đoán lượng khách đến hội chợ có thể ít hơn kế hoạch, giải pháp nào giúp nhà kinh doanh nhỏ hạn chế nguy cơ tồn kho và thua lỗ?`,
+        options: [
+          `Chuẩn bị nguyên liệu theo lượng vừa phải, kết hợp bán theo gói (combo) ưu đãi hợp lí hoặc nhận đặt trước.`,
+          `Vay thêm tiền để làm số lượng gấp đôi so với dự kiến ban đầu.`,
+          `Đóng cửa gian hàng ngay từ đầu buổi vì lo ngại bán chậm.`,
+          `Tăng giá bán lên gấp đôi để bù vào lượng khách ít.`
+        ],
+        correct: 0,
+        explanation: `Kiểm soát quy mô nguyên liệu, nhận đặt hàng trước và linh hoạt chính sách bán hàng giúp giảm rủi ro tồn hàng và bảo toàn vốn.`
+      },
+      {
+        id: 16,
+        section: `business`,
+        stem: `Trải nghiệm hoạt động "Nhà kinh doanh nhỏ" mang lại giá trị giáo dục thiết thực nào cho học sinh lớp 8?`,
+        options: [
+          `Chỉ nhằm mục đích kiếm càng nhiều tiền càng tốt bằng mọi cách.`,
+          `Học cách cạnh tranh thiếu lành mạnh để loại bỏ các nhóm bạn khác.`,
+          `Bỏ bớt thời gian học các môn văn hóa để tập trung buôn bán.`,
+          `Rèn luyện tư duy lập kế hoạch, tính toán tài chính cơ bản, giao tiếp, hợp tác nhóm và tinh thần lao động trung thực.`
+        ],
+        correct: 3,
+        explanation: `Mục tiêu của hoạt động trải nghiệm kinh doanh nhỏ là phát triển năng lực tài chính, kĩ năng tổ chức, giao tiếp ứng xử và giá trị trung thực, hợp tác.`
+      },
+
+      /* PHẦN 3: RÈN LUYỆN SỰ TỰ CHỦ (17–24) */
+      {
+        id: 17,
+        section: `selfcontrol`,
+        stem: `Sự tự chủ được hiểu đúng nhất là gì?`,
+        options: [
+          `Làm theo mọi ý thích cá nhân mà không cần quan tâm đến quy định chung.`,
+          `Khả năng làm chủ suy nghĩ, cảm xúc và hành vi của bản thân trong mọi tình huống, không bị lôi kéo tiêu cực.`,
+          `Luôn giữ im lặng, thu mình và không bao giờ nêu ý kiến trước tập thể.`,
+          `Chỉ thực hiện nhiệm vụ khi có sự giám sát trực tiếp của thầy cô hoặc bố mẹ.`
+        ],
+        correct: 1,
+        explanation: `Tự chủ là khả năng kiểm soát, điều chỉnh suy nghĩ, cảm xúc và hành động của bản thân một cách tích cực, kiên định trước các tác động bên ngoài.`
+      },
+      {
+        id: 18,
+        section: `selfcontrol`,
+        stem: `Hành vi nào sau đây là biểu hiện của một học sinh có sự tự chủ tốt?`,
+        options: [
+          `Dễ nổi nóng, nói lời gay gắt mỗi khi được bạn bè góp ý.`,
+          `Mải xem video giải trí suốt nhiều giờ liền khiến bài tập về nhà bị bỏ dở.`,
+          `Bình tĩnh lắng nghe góp ý, tự giác hoàn thành bài tập đúng hạn trước khi giải trí.`,
+          `Nghe theo lời rủ rê của bạn đi chơi điện tử dù sắp đến giờ kiểm tra.`
+        ],
+        correct: 2,
+        explanation: `Người tự chủ biết tiếp thu góp ý trong bình tĩnh và ưu tiên hoàn thành trách nhiệm học tập đúng kế hoạch thay vì chạy theo ham muốn nhất thời.`
+      },
+      {
+        id: 19,
+        section: `selfcontrol`,
+        stem: `Khi đang rất bực tức vì hiểu lầm với bạn cùng bàn, biện pháp tức thời nào giúp em giữ bình tĩnh và tránh làm tổn thương tình bạn?`,
+        options: [
+          `Dừng lại vài giây, hít thở sâu, tạm ngừng tranh luận để bình tĩnh suy nghĩ trước khi trao đổi lại.`,
+          `Hét lớn ngay trong lớp để giải tỏa cơn giận.`,
+          `Nhắn tin nói xấu bạn lên nhóm trò chuyện chung của lớp.`,
+          `Đập mạnh sách vở xuống bàn để bạn phải sợ.`
+        ],
+        correct: 0,
+        explanation: `Kĩ thuật "tạm dừng và hít thở sâu" giúp hạ nhiệt cảm xúc bốc đồng, tạo khoảng lặng để lí trí suy xét thấu đáo hơn trước khi nói hoặc hành động.`
+      },
+      {
+        id: 20,
+        section: `selfcontrol`,
+        stem: `Một người bạn rủ em trốn tiết cuối ra quán trò chơi điện tử và nói: "Chỉ một lần thôi, không ai biết đâu". Cách ứng xử nào vừa thể hiện sự tự chủ vừa khéo léo?`,
+        options: [
+          `Đi theo bạn vì sợ bạn giận và chê mình nhát gan.`,
+          `Chửi mắng bạn trước mặt cả lớp vì dám rủ rê việc xấu.`,
+          `Đồng ý cho qua chuyện rồi đến giờ thì lén bỏ về mà không báo trước.`,
+          `Từ chối dứt khoát nhưng lịch sự: "Mình không thể trốn tiết được vì ảnh hưởng việc học, hết giờ mình nói chuyện sau nhé".`
+        ],
+        correct: 3,
+        explanation: `Từ chối thẳng thắn, giữ thái độ tôn trọng và không đổ lỗi giúp em bảo vệ nguyên tắc của bản thân mà vẫn ứng xử văn minh với bạn bè.`
+      },
+      {
+        id: 21,
+        section: `selfcontrol`,
+        stem: `Cách sử dụng mạng xã hội và điện thoại thông minh nào dưới đây thể hiện sự tự chủ?`,
+        options: [
+          `Thức khuya đến 2 giờ sáng lướt mạng khiến hôm sau ngủ gật trên lớp.`,
+          `Đặt giới hạn thời gian sử dụng mỗi ngày, kiểm chứng thông tin và không bình luận nóng nảy.`,
+          `Chia sẻ ngay mọi tin đồn gây sốc để thu hút lượt thích.`,
+          `Nhấp vào mọi đường dẫn lạ hứa hẹn tặng quà hoặc nạp thẻ miễn phí.`
+        ],
+        correct: 1,
+        explanation: `Tự chủ trên không gian mạng thể hiện qua việc quản lí tốt thời gian online, tỉnh táo trước tin giả và giao tiếp văn minh, có trách nhiệm.`
+      },
+      {
+        id: 22,
+        section: `selfcontrol`,
+        stem: `Để khắc phục thói quen trì hoãn việc học bài buổi tối, cách rèn luyện nào mang lại hiệu quả bền vững nhất?`,
+        options: [
+          `Chờ đến sát giờ vào lớp hôm sau mới mượn vở bạn chép vội.`,
+          `Chỉ tự hứa trong đầu "tuần sau sẽ chăm chỉ" nhưng vẫn giữ lịch sinh hoạt cũ.`,
+          `Lập thời gian biểu rõ ràng, chia nhỏ nhiệm vụ, cất điện thoại ra xa bàn học và thực hiện đều đặn.`,
+          `Đợi bố mẹ nhắc nhở nhiều lần mới chịu ngồi vào bàn học.`
+        ],
+        correct: 2,
+        explanation: `Sự tự chủ được hình thành qua thói quen cụ thể: môi trường học ít xao nhãng, mục tiêu chia nhỏ dễ bắt đầu và kỉ luật thực hiện đều đặn.`
+      },
+      {
+        id: 23,
+        section: `selfcontrol`,
+        stem: `Sự tự chủ hỗ trợ như thế nào cho việc trở thành người tiêu dùng thông thái?`,
+        options: [
+          `Giúp kiểm soát ham muốn mua sắm bốc đồng, không bị cuốn theo trào lưu để chi tiêu đúng kế hoạch.`,
+          `Không có liên hệ gì vì mua sắm chỉ phụ thuộc vào số tiền đang có.`,
+          `Người càng tự chủ thì càng có xu hướng mua nhiều món đồ đắt tiền hơn.`,
+          `Sự tự chủ khiến người tiêu dùng ngại không dám mua cả đồ dùng cần thiết.`
+        ],
+        correct: 0,
+        explanation: `Nhờ có sự tự chủ, người tiêu dùng mới cưỡng lại được các chiêu trò kích cầu, quảng cáo hấp dẫn và giữ vững kế hoạch chi tiêu đã đề ra.`
+      },
+      {
+        id: 24,
+        section: `selfcontrol`,
+        stem: `Tình huống nào sau đây là dấu hiệu cảnh báo bản thân đang thiếu sự tự chủ?`,
+        options: [
+          `Từ chối lời mời dùng thử thuốc lá điện tử từ người quen.`,
+          `Lập kế hoạch ôn tập học kì và thực hiện nghiêm túc mỗi tối.`,
+          `Chủ động xin lỗi bạn khi nhận ra mình đã nóng nảy hiểu nhầm.`,
+          `Biết sáng mai có bài kiểm tra nhưng vẫn không dừng được việc chơi game dù đã tự nhủ "chơi nốt 5 phút".`
+        ],
+        correct: 3,
+        explanation: `Việc tự nhủ dừng lại nhiều lần nhưng không thực hiện được cho thấy khả năng tự kiểm soát hành vi đang bị suy giảm, cần điều chỉnh kịp thời.`
+      },
+
+      /* PHẦN 4: TIÊU CHÍ ĐÁNH GIÁ CHỦ ĐỀ 4 (25–30) */
+      {
+        id: 25,
+        section: `criteria`,
+        stem: `Mục đích chính của bảng "Tiêu chí đánh giá Chủ đề 4: Rèn luyện bản thân" là gì?`,
+        options: [
+          `Chỉ để giáo viên xếp thứ hạng cao thấp giữa các học sinh trong lớp.`,
+          `Giúp học sinh tự đối chiếu mức độ đạt được về kiến thức, kĩ năng, thái độ để tiếp tục điều chỉnh và hoàn thiện bản thân.`,
+          `Chỉ để chép lại cho đủ nội dung vào vở ghi cuối chủ đề.`,
+          `Nhằm tạo áp lực điểm số thi đua giữa các tổ.`
+        ],
+        correct: 1,
+        explanation: `Đánh giá trong Hoạt động trải nghiệm, hướng nghiệp chú trọng giúp học sinh nhận ra điểm mạnh, điểm cần cải thiện để tự rèn luyện tiến bộ.`
+      },
+      {
+        id: 26,
+        section: `criteria`,
+        stem: `Theo tiêu chí đánh giá Chủ đề 4, học sinh đạt yêu cầu về nội dung "Người tiêu dùng thông thái" khi thể hiện được điều nào sau đây?`,
+        options: [
+          `Thuộc tên tất cả các nhãn hiệu nổi tiếng trên thị trường.`,
+          `Từ chối mua mọi loại hàng hóa kể cả đồ dùng học tập cần thiết.`,
+          `Nhận diện được các yếu tố tác động đến quyết định mua sắm, biết chọn hàng an toàn và chi tiêu hợp lí.`,
+          `Chỉ mua hàng theo lời khuyên của nhân viên bán hàng.`
+        ],
+        correct: 2,
+        explanation: `Tiêu chí trọng tâm của nội dung này là khả năng phân tích thông tin mua sắm, lựa chọn sản phẩm đảm bảo chất lượng và thực hành quản lí chi tiêu hợp lí.`
+      },
+      {
+        id: 27,
+        section: `criteria`,
+        stem: `Biểu hiện nào phản ánh đúng mức độ "Hoàn thành tốt" ở tiêu chí thực hành "Nhà kinh doanh nhỏ"?`,
+        options: [
+          `Xây dựng được kế hoạch kinh doanh nhỏ khả thi, tính toán rõ thu – chi, hợp tác tích cực và kinh doanh trung thực.`,
+          `Chỉ kể tên được một vài nghề kinh doanh phổ biến xung quanh nơi ở.`,
+          `Có ý tưởng bán hàng nhưng không dự trù được vốn và giá bán.`,
+          `Giao toàn bộ phần tính toán và chuẩn bị cho nhóm trưởng tự làm.`
+        ],
+        correct: 0,
+        explanation: `Mức Hoàn thành tốt đòi hỏi học sinh vừa có năng lực lập kế hoạch tài chính rõ ràng, vừa tích cực hợp tác và giữ đạo đức trung thực khi trải nghiệm.`
+      },
+      {
+        id: 28,
+        section: `criteria`,
+        stem: `Khi đánh giá kết quả "Rèn luyện sự tự chủ" vào cuối chủ đề, minh chứng nào có giá trị thuyết phục nhất?`,
+        options: [
+          `Viết bài cảm nhận rất hay về sự tự chủ nhưng vẫn thường xuyên nóng nảy và đi học muộn.`,
+          `Chỉ ra được các lỗi thiếu tự chủ của bạn bè xung quanh.`,
+          `Kiên trì thực hiện kế hoạch tự kiểm soát cảm xúc, quản lí thời gian, từ chối cám dỗ và ghi nhận tiến bộ thực tế.`,
+          `Hứa hẹn suông bằng lời nói nhưng chưa có hành động thay đổi cụ thể.`
+        ],
+        correct: 2,
+        explanation: `Hành vi thực tế và sự tiến bộ qua quá trình tự rèn luyện là minh chứng xác thực nhất cho năng lực tự chủ của học sinh.`
+      },
+      {
+        id: 29,
+        section: `criteria`,
+        stem: `Trong môn Hoạt động trải nghiệm, hướng nghiệp 8, việc đánh giá kết quả Chủ đề 4 được thực hiện thông qua các kênh nào?`,
+        options: [
+          `Chỉ dựa vào duy nhất một bài kiểm tra viết trên giấy.`,
+          `Chỉ dựa vào nhận xét cảm tính của ban cán sự lớp.`,
+          `Chỉ đếm số lần giơ tay phát biểu trong tiết sinh hoạt dưới cờ.`,
+          `Kết hợp tự đánh giá của học sinh, đánh giá đồng đẳng của bạn bè/nhóm, cùng nhận xét của giáo viên và gia đình.`
+        ],
+        correct: 3,
+        explanation: `Đánh giá đa chiều (tự đánh giá, đánh giá đồng đẳng, giáo viên và gia đình) giúp phản ánh khách quan quá trình rèn luyện của học sinh cả ở trường và ở nhà.`
+      },
+      {
+        id: 30,
+        section: `criteria`,
+        stem: `Nếu khi tự đánh giá cuối chủ đề, em nhận thấy bản thân vẫn còn một tiêu chí chưa đạt (ví dụ: còn chi tiêu ngẫu hứng), thái độ nào là đúng đắn nhất?`,
+        options: [
+          `Tự đánh dấu mức "Hoàn thành tốt" để phiếu đánh giá trông đẹp hơn.`,
+          `Thẳng thắn thừa nhận hạn chế, tìm nguyên nhân và đặt mục tiêu cụ thể để rèn luyện khắc phục.`,
+          `Bỏ trống tiêu chí đó và không nộp phiếu tự đánh giá.`,
+          `Cho rằng lỗi hoàn toàn do bạn bè rủ rê nên mình không cần sửa.`
+        ],
+        correct: 1,
+        explanation: `Trung thực với bản thân và lập kế hoạch cải thiện là bước đầu tiên để việc rèn luyện sự tự chủ và tiêu dùng thông thái mang lại kết quả thực chất.`
+      }
+    ];
+
+    const LETTERS = [`A`, `B`, `C`, `D`];
+
+    let appState = {
+      studentName: ``,
+      mode: `exam`, // 'exam' | 'practice'
+      filter: `all`, // 'all' | 'consumer' | 'business' | 'selfcontrol' | 'criteria' | 'wrong'
+      answers: {}, // { [questionId]: optionIndex }
+      submitted: false,
+      elapsedSeconds: 0,
+      criteriaChecks: [false, false, false, false]
+    };
+
+    let timerHandle = null;
+    let persistTimer = null;
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const mStr = mins < 10 ? `0${mins}` : `${mins}`;
+      const sStr = secs < 10 ? `0${secs}` : `${secs}`;
+      return `${mStr}:${sStr}`;
+    }
+
+    function startTimer() {
+      if (timerHandle) clearInterval(timerHandle);
+      if (appState.submitted) return;
+      timerHandle = setInterval(function () {
+        if (appState.submitted) {
+          clearInterval(timerHandle);
+          return;
+        }
+        appState.elapsedSeconds += 1;
+        const timerEl = document.getElementById(`timer-display`);
+        if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+        if (appState.elapsedSeconds % 15 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          studentName: appState.studentName,
+          mode: appState.mode,
+          filter: appState.filter,
+          answers: appState.answers,
+          submitted: appState.submitted,
+          elapsedSeconds: appState.elapsedSeconds,
+          criteriaChecks: appState.criteriaChecks
+        });
+      } catch (err) {
+        /* Ignore transient persistence failure in preview */
+      }
+    }
+
+    function scheduleSave() {
+      if (persistTimer) clearTimeout(persistTimer);
+      persistTimer = setTimeout(function () {
+        saveState();
+      }, 150);
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        if (typeof appState.answers[q.id] === `number`) count += 1;
+      }
+      return count;
+    }
+
+    function getCorrectCount() {
+      let count = 0;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        if (appState.answers[q.id] === q.correct) count += 1;
+      }
+      return count;
+    }
+
+    function isRevealed(qId) {
+      if (appState.submitted) return true;
+      if (appState.mode === `practice` && typeof appState.answers[qId] === `number`) return true;
+      return false;
+    }
+
+    function getRankInfo(correctCount) {
+      const score10 = (correctCount / QUESTIONS.length) * 10;
+      if (score10 >= 8.0) {
+        return { label: `Hoàn thành tốt`, badgeClass: `rank-badge` };
+      }
+      if (score10 >= 5.0) {
+        return { label: `Hoàn thành`, badgeClass: `rank-badge is-warn` };
+      }
+      return { label: `Cần rèn luyện thêm`, badgeClass: `rank-badge is-err` };
+    }
+
+    function handleNameInput(val) {
+      appState.studentName = val;
+      scheduleSave();
+      if (appState.submitted) renderResultsPanel();
+    }
+
+    function setMode(newMode) {
+      if (appState.submitted) return;
+      appState.mode = newMode;
+      const notice = document.getElementById(`action-notice`);
+      if (notice) {
+        notice.textContent = newMode === `practice`
+          ? `Đã bật chế độ Luyện tập: chọn đáp án sẽ hiện giải thích ngay.`
+          : `Đã bật chế độ Thi thử: nhấn Nộp bài để xem kết quả và giải thích.`;
+      }
+      renderAll();
+      saveState();
+    }
+
+    function setFilter(newFilter) {
+      appState.filter = newFilter;
+      renderFilters();
+      renderQuestions();
+      saveState();
+    }
+
+    function selectOption(qId, optIndex) {
+      if (appState.submitted) return;
+      if (appState.mode === `practice` && typeof appState.answers[qId] === `number`) {
+        /* Allow changing answer in practice only? Better: keep editable or lock? Let's allow switching in exam, and in practice lock or allow re-check. Locking once answered in practice keeps score honest, or let's allow changing before submit! Actually allowing change only in exam mode or allowing practice immediate check: let's lock after first pick in practice so students get real immediate feedback, and explain they can use "Làm lại từ đầu" to retry. */
+        return;
+      }
+      appState.answers[qId] = optIndex;
+      const notice = document.getElementById(`action-notice`);
+      if (notice) notice.textContent = ``;
+      renderAll();
+      saveState();
+    }
+
+    function jumpToQuestion(qId) {
+      const q = QUESTIONS.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      if (appState.filter !== `all` && appState.filter !== q.section) {
+        if (!(appState.filter === `wrong` && appState.submitted && appState.answers[q.id] !== q.correct)) {
+          appState.filter = `all`;
+          renderFilters();
+          renderQuestions();
+        }
+      }
+      const el = document.getElementById(`question-card-${qId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const nextQ = QUESTIONS.find(function (q) {
+        return typeof appState.answers[q.id] !== `number`;
+      });
+      const notice = document.getElementById(`action-notice`);
+      if (!nextQ) {
+        if (notice) notice.textContent = `Em đã trả lời đủ 30/30 câu! Hãy kiểm tra lại hoặc nhấn Nộp bài.`;
+        return;
+      }
+      if (notice) notice.textContent = `Đang chuyển đến Câu ${nextQ.id < 10 ? `0` + nextQ.id : nextQ.id}.`;
+      jumpToQuestion(nextQ.id);
+    }
+
+    function submitQuiz() {
+      const answered = getAnsweredCount();
+      const notice = document.getElementById(`action-notice`);
+      const submitBtn = document.getElementById(`submit-btn`);
+
+      if (answered < QUESTIONS.length && submitBtn && submitBtn.dataset.confirmPartial !== `true`) {
+        submitBtn.dataset.confirmPartial = `true`;
+        submitBtn.textContent = `Xác nhận nộp (${answered}/30 câu)`;
+        if (notice) {
+          notice.textContent = `Còn ${QUESTIONS.length - answered} câu chưa chọn đáp án. Nhấn lại nút Nộp bài để xác nhận hoặc hoàn thành tiếp.`;
+        }
+        return;
+      }
+
+      if (submitBtn) submitBtn.dataset.confirmPartial = `false`;
+      appState.submitted = true;
+      stopTimer();
+      if (notice) notice.textContent = `Đã chấm bài xong! Em có thể xem phân tích từng phần và lời giải bên dưới.`;
+      renderAll();
+      saveState();
+
+      const resultsEl = document.getElementById(`results-panel`);
+      if (resultsEl) {
+        resultsEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function resetQuiz(btn) {
+      const notice = document.getElementById(`action-notice`);
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Nhấn lần nữa để làm lại`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-danger-armed`);
+        if (notice) notice.textContent = `Thao tác này sẽ xóa các đáp án đang chọn để làm lại từ đầu.`;
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Làm lại từ đầu`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.classList.add(`btn-secondary`);
+      }
+
+      const submitBtn = document.getElementById(`submit-btn`);
+      if (submitBtn) {
+        submitBtn.dataset.confirmPartial = `false`;
+        submitBtn.textContent = `Nộp bài & Xem kết quả`;
+      }
+
+      appState.answers = {};
+      appState.submitted = false;
+      appState.elapsedSeconds = 0;
+      appState.filter = `all`;
+      appState.criteriaChecks = [false, false, false, false];
+      if (notice) notice.textContent = `Đã làm mới bài kiểm tra.`;
+
+      const timerEl = document.getElementById(`timer-display`);
+      if (timerEl) timerEl.textContent = `00:00`;
+
+      startTimer();
+      renderAll();
+      saveState();
+    }
+
+    function toggleCriterion(idx, checked) {
+      appState.criteriaChecks[idx] = Boolean(checked);
+      renderCriteriaChecklist();
+      saveState();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function exportResult() {
+      if (!appState.submitted) return;
+      const correctCount = getCorrectCount();
+      const score10 = ((correctCount / QUESTIONS.length) * 10).toFixed(1);
+      const rank = getRankInfo(correctCount);
+      const nameLine = appState.studentName.trim() ? appState.studentName.trim() : `Học sinh lớp 8`;
+
+      const lines = [
+        `PHIẾU KẾT QUẢ BÀI KIỂM TRA — HĐTN, HN 8 (CHỦ ĐỀ 4: RÈN LUYỆN BẢN THÂN)`,
+        `Họ và tên: ${nameLine}`,
+        `Thời gian làm bài: ${formatTime(appState.elapsedSeconds)}`,
+        `Số câu đúng: ${correctCount}/${QUESTIONS.length}`,
+        `Điểm quy đổi (thang 10): ${score10}`,
+        `Xếp loại: ${rank.label}`,
+        ``,
+        `PHÂN TÍCH THEO 4 NỘI DUNG:`
+      ];
+
+      for (let s = 0; s < SECTIONS.length; s += 1) {
+        const sec = SECTIONS[s];
+        const secQuestions = QUESTIONS.filter(function (q) { return q.section === sec.id; });
+        const secCorrect = secQuestions.filter(function (q) { return appState.answers[q.id] === q.correct; }).length;
+        lines.push(`- ${sec.short}: ${secCorrect}/${secQuestions.length} câu đúng`);
+      }
+
+      lines.push(``);
+      lines.push(`CHI TIẾT CÂU HỎI:`);
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        const chosenChar = typeof chosen === `number` ? LETTERS[chosen] : `Chưa chọn`;
+        const correctChar = LETTERS[q.correct];
+        const status = chosen === q.correct ? `Đúng` : `Sai`;
+        lines.push(`Câu ${q.id}: Chọn ${chosenChar} | Đáp án ${correctChar} (${status})`);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket-qua-hdtn8-chu-de-4.txt`
+        });
+      }
+    }
+
+    function renderSummary() {
+      const answered = getAnsweredCount();
+      const correct = getCorrectCount();
+      const score10 = ((correct / QUESTIONS.length) * 10).toFixed(1);
+
+      const kickerEl = document.getElementById(`summary-kicker`);
+      const figureEl = document.getElementById(`summary-figure`);
+      const subEl = document.getElementById(`summary-sub`);
+      const badgeEl = document.getElementById(`summary-badge`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const submitBtn = document.getElementById(`submit-btn`);
+      const nextBtn = document.getElementById(`next-unanswered-btn`);
+      const exportBtn = document.getElementById(`export-btn`);
+      const bottomSubmitBtn = document.getElementById(`bottom-submit-btn`);
+      const bottomStatus = document.getElementById(`bottom-status`);
+      const modeExamBtn = document.getElementById(`mode-exam`);
+      const modePracticeBtn = document.getElementById(`mode-practice`);
+
+      if (modeExamBtn && modePracticeBtn) {
+        modeExamBtn.classList.toggle(`is-active`, appState.mode === `exam`);
+        modePracticeBtn.classList.toggle(`is-active`, appState.mode === `practice`);
+        modeExamBtn.disabled = appState.submitted;
+        modePracticeBtn.disabled = appState.submitted;
+      }
+
+      if (appState.submitted) {
+        const rank = getRankInfo(correct);
+        if (kickerEl) kickerEl.textContent = `Kết quả bài kiểm tra`;
+        if (figureEl) figureEl.textContent = `${score10} / 10 điểm`;
+        if (subEl) subEl.textContent = `Đúng ${correct} / ${QUESTIONS.length} câu · Thời gian: ${formatTime(appState.elapsedSeconds)}.`;
+        if (badgeEl) {
+          badgeEl.hidden = false;
+          badgeEl.textContent = rank.label;
+          badgeEl.className = rank.badgeClass;
+        }
+        if (fillEl) fillEl.style.width = `${Math.round((correct / QUESTIONS.length) * 100)}%`;
+        if (submitBtn) submitBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
+        if (exportBtn) exportBtn.hidden = false;
+        if (bottomSubmitBtn) bottomSubmitBtn.hidden = true;
+        if (bottomStatus) bottomStatus.textContent = `Đã hoàn tất chấm điểm: ${correct} / ${QUESTIONS.length} câu đúng (${score10} điểm)`;
+      } else {
+        if (kickerEl) kickerEl.textContent = `Tiến độ làm bài`;
+        if (figureEl) figureEl.textContent = `${answered} / ${QUESTIONS.length}`;
+        if (subEl) {
+          subEl.textContent = appState.mode === `practice`
+            ? `Đang ở chế độ Luyện tập: chọn đáp án để xem giải thích ngay lập tức.`
+            : `Chọn đáp án cho từng câu hỏi, sau đó nhấn Nộp bài để xem điểm thang 10.`;
+        }
+        if (badgeEl) badgeEl.hidden = true;
+        if (fillEl) fillEl.style.width = `${Math.round((answered / QUESTIONS.length) * 100)}%`;
+        if (submitBtn) {
+          submitBtn.hidden = false;
+          if (submitBtn.dataset.confirmPartial !== `true`) {
+            submitBtn.textContent = `Nộp bài & Xem kết quả`;
+          }
+        }
+        if (nextBtn) nextBtn.hidden = false;
+        if (exportBtn) exportBtn.hidden = true;
+        if (bottomSubmitBtn) bottomSubmitBtn.hidden = false;
+        if (bottomStatus) bottomStatus.textContent = `Đã hoàn thành ${answered} / ${QUESTIONS.length} câu hỏi`;
+      }
+    }
+
+    function renderFilters() {
+      const wrongBtn = document.getElementById(`filter-wrong-btn`);
+      if (wrongBtn) {
+        const wrongCount = QUESTIONS.filter(function (q) {
+          return appState.answers[q.id] !== q.correct;
+        }).length;
+        wrongBtn.hidden = !appState.submitted;
+        wrongBtn.textContent = `Chỉ xem câu sai (${wrongCount})`;
+      }
+
+      const chips = document.querySelectorAll(`#filter-bar .filter-chip`);
+      for (let i = 0; i < chips.length; i += 1) {
+        const chip = chips[i];
+        chip.classList.toggle(`is-active`, chip.dataset.filter === appState.filter);
+      }
+    }
+
+    function renderQuestionMap() {
+      const mapEl = document.getElementById(`question-map`);
+      if (!mapEl) return;
+
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        let cls = `q-cell`;
+
+        if (isRevealed(q.id) && hasChosen) {
+          cls += chosen === q.correct ? ` is-correct` : ` is-wrong`;
+        } else if (appState.submitted && !hasChosen) {
+          cls += ` is-wrong`;
+        } else if (hasChosen) {
+          cls += ` is-answered`;
+        }
+
+        const numLabel = q.id < 10 ? `0${q.id}` : `${q.id}`;
+        html += `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" aria-label="Đi tới câu ${q.id}">${numLabel}</button>`;
+      }
+      mapEl.innerHTML = html;
+    }
+
+    function renderResultsPanel() {
+      const panel = document.getElementById(`results-panel`);
+      if (!panel) return;
+      if (!appState.submitted) {
+        panel.hidden = true;
+        return;
+      }
+
+      panel.hidden = false;
+      const studentLine = document.getElementById(`results-student-line`);
+      if (studentLine) {
+        const nameText = appState.studentName.trim() ? appState.studentName.trim() : `Học sinh`;
+        const correct = getCorrectCount();
+        const score10 = ((correct / QUESTIONS.length) * 10).toFixed(1);
+        studentLine.textContent = `${nameText} đạt ${score10} điểm (${correct}/${QUESTIONS.length} câu đúng) trong ${formatTime(appState.elapsedSeconds)}.`;
+      }
+
+      const barsEl = document.getElementById(`domain-bars`);
+      const adviceEl = document.getElementById(`results-advice`);
+      if (!barsEl || !adviceEl) return;
+
+      let barsHtml = ``;
+      let bestSec = null;
+      let weakSec = null;
+      let bestPct = -1;
+      let weakPct = 101;
+
+      for (let s = 0; s < SECTIONS.length; s += 1) {
+        const sec = SECTIONS[s];
+        const secQs = QUESTIONS.filter(function (q) { return q.section === sec.id; });
+        const secRight = secQs.filter(function (q) { return appState.answers[q.id] === q.correct; }).length;
+        const pct = Math.round((secRight / secQs.length) * 100);
+
+        if (pct > bestPct) {
+          bestPct = pct;
+          bestSec = sec;
+        }
+        if (pct < weakPct) {
+          weakPct = pct;
+          weakSec = sec;
+        }
+
+        barsHtml += `
+          <div class="domain-row">
+            <div class="domain-meta">
+              <span class="domain-name">${sec.short}</span>
+              <span class="domain-stat">${secRight}/${secQs.length} câu (${pct}%)</span>
+            </div>
+            <div class="bar-track" aria-hidden="true">
+              <div class="bar-fill ${sec.barClass}" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }
+      barsEl.innerHTML = barsHtml;
+
+      let adviceMsg = ``;
+      if (weakPct === 100) {
+        adviceMsg = `<p><strong>Nhận xét:</strong> Em nắm vững toàn bộ cả 4 nội dung của Chủ đề 4. Hãy tiếp tục duy trì thói quen tiêu dùng thông thái, tư duy lập kế hoạch và sự tự chủ trong học tập hằng ngày.</p>`;
+      } else if (bestSec && weakSec) {
+        adviceMsg = `<p><strong>Gợi ý ôn tập:</strong> Em làm tốt nhất phần <strong>${bestSec.short}</strong> (${bestPct}%). Hãy bấm nút <em>“Chỉ xem câu sai”</em> hoặc lọc phần <strong>${weakSec.short}</strong> (${weakPct}%) để đọc lại lời giải chi tiết.</p>`;
+      }
+      adviceEl.innerHTML = adviceMsg;
+
+      renderCriteriaChecklist();
+    }
+
+    function renderCriteriaChecklist() {
+      const boxes = document.querySelectorAll(`#criteria-checklist input[type="checkbox"]`);
+      let checkedCount = 0;
+      for (let i = 0; i < boxes.length; i += 1) {
+        const isChecked = Boolean(appState.criteriaChecks[i]);
+        boxes[i].checked = isChecked;
+        if (isChecked) checkedCount += 1;
+      }
+      const verdictEl = document.getElementById(`self-verdict`);
+      if (!verdictEl) return;
+      if (checkedCount === 4) {
+        verdictEl.textContent = `Tự đánh giá thực hành: Hoàn thành tốt (đạt 4/4 tiêu chí rèn luyện).`;
+      } else if (checkedCount >= 2) {
+        verdictEl.textContent = `Tự đánh giá thực hành: Hoàn thành (đạt ${checkedCount}/4 tiêu chí, tiếp tục rèn thêm các tiêu chí còn lại).`;
+      } else if (checkedCount === 1) {
+        verdictEl.textContent = `Tự đánh giá thực hành: Cần cố gắng thêm (đạt 1/4 tiêu chí).`;
+      } else {
+        verdictEl.textContent = `Tự đánh giá thực hành: Chưa đánh dấu tiêu chí (0/4).`;
+      }
+    }
+
+    function getSectionMeta(sectionId) {
+      for (let i = 0; i < SECTIONS.length; i += 1) {
+        if (SECTIONS[i].id === sectionId) return SECTIONS[i];
+      }
+      return SECTIONS[0];
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-container`);
+      if (!container) return;
+
+      const filtered = QUESTIONS.filter(function (q) {
+        if (appState.filter === `all`) return true;
+        if (appState.filter === `wrong`) return appState.submitted && appState.answers[q.id] !== q.correct;
+        return q.section === appState.filter;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h2 class="card-heading" style="margin: 0;">Không có câu hỏi nào bị sai</h2>
+            <p>Tuyệt vời! Em đã trả lời đúng toàn bộ 30/30 câu hỏi trong bài kiểm tra.</p>
+            <button type="button" class="btn btn-primary" onclick="setFilter('all')">Xem lại toàn bộ 30 câu</button>
+          </div>
+        `;
+        return;
+      }
+
+      let html = ``;
+      let lastSection = ``;
+
+      for (let i = 0; i < filtered.length; i += 1) {
+        const q = filtered[i];
+        const secMeta = getSectionMeta(q.section);
+
+        if (q.section !== lastSection) {
+          lastSection = q.section;
+          const totalInSec = QUESTIONS.filter(function (item) { return item.section === q.section; }).length;
+          html += `
+            <div class="section-divider">
+              <h2 class="section-title">${secMeta.label}</h2>
+              <span class="section-count">${totalInSec} câu hỏi</span>
+            </div>
+          `;
+        }
+
+        const chosen = appState.answers[q.id];
+        const hasChosen = typeof chosen === `number`;
+        const revealed = isRevealed(q.id);
+        const isCorrect = hasChosen && chosen === q.correct;
+        const numLabel = q.id < 10 ? `0${q.id}` : `${q.id}`;
+
+        let statusBadge = ``;
+        if (revealed) {
+          if (isCorrect) {
+            statusBadge = `<span class="q-status-badge is-correct">Đúng</span>`;
+          } else {
+            statusBadge = `<span class="q-status-badge is-wrong">${hasChosen ? `Chưa đúng` : `Chưa trả lời`}</span>`;
+          }
+        } else if (hasChosen) {
+          statusBadge = `<span class="q-status-badge is-selected">Đã chọn ${LETTERS[chosen]}</span>`;
+        }
+
+        let optionsHtml = ``;
+        for (let o = 0; o < q.options.length; o += 1) {
+          let optClass = `option-btn`;
+          if (revealed) {
+            if (o === q.correct) {
+              optClass += ` is-correct-answer`;
+            } else if (hasChosen && o === chosen) {
+              optClass += ` is-wrong-choice`;
+            }
+          } else if (hasChosen && o === chosen) {
+            optClass += ` is-chosen`;
+          }
+
+          const disabledAttr = (appState.submitted || (appState.mode === `practice` && hasChosen)) ? `disabled` : ``;
+          const pressedAttr = hasChosen && o === chosen ? `true` : `false`;
+
+          optionsHtml += `
+            <button type="button" class="${optClass}" ${disabledAttr} aria-pressed="${pressedAttr}" onclick="selectOption(${q.id}, ${o})">
+              <span class="option-key">${LETTERS[o]}</span>
+              <span class="option-text">${q.options[o]}</span>
+            </button>
+          `;
+        }
+
+        let explainHtml = ``;
+        if (revealed) {
+          const explainClass = isCorrect ? `explanation-box` : `explanation-box is-wrong-note`;
+          const explainTitle = isCorrect
+            ? `Giải thích (Đáp án đúng: ${LETTERS[q.correct]})`
+            : `Đáp án đúng là ${LETTERS[q.correct]} — Giải thích`;
+          explainHtml = `
+            <div class="${explainClass}">
+              <span class="explanation-title">${explainTitle}</span>
+              <span>${q.explanation}</span>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="question-card" id="question-card-${q.id}">
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <span class="q-number">CÂU ${numLabel}/30</span>
+                <span class="q-topic-tag">${secMeta.short}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-grid" role="group" aria-label="Các lựa chọn cho câu ${q.id}">
+              ${optionsHtml}
+            </div>
+            ${explainHtml}
+          </article>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderFilters();
+      renderQuestionMap();
+      renderResultsPanel();
+      renderQuestions();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.studentName === `string`) appState.studentName = saved.studentName;
+            if (saved.mode === `exam` || saved.mode === `practice`) appState.mode = saved.mode;
+            if (typeof saved.filter === `string`) appState.filter = saved.filter;
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (typeof saved.submitted === `boolean`) appState.submitted = saved.submitted;
+            if (typeof saved.elapsedSeconds === `number` && saved.elapsedSeconds >= 0) {
+              appState.elapsedSeconds = saved.elapsedSeconds;
+            }
+            if (Array.isArray(saved.criteriaChecks) && saved.criteriaChecks.length === 4) {
+              appState.criteriaChecks = saved.criteriaChecks;
+            }
+          }
+        }
+      } catch (err) {
+        /* Start with clean default state if getAppState is unavailable */
+      }
+
+      const nameInput = document.getElementById(`student-name`);
+      if (nameInput) nameInput.value = appState.studentName;
+
+      const timerEl = document.getElementById(`timer-display`);
+      if (timerEl) timerEl.textContent = formatTime(appState.elapsedSeconds);
+
+      renderAll();
+      if (!appState.submitted) startTimer();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
